@@ -163,7 +163,7 @@ async function initFeatured() {
   const panel = document.querySelector('#platform-works');
   if (!panel) return;
   try {
-    const response = await fetch('data/featured-content.json?v=20261129-works-counts');
+    const response = await fetch('data/featured-content.json?v=20261129-xhs-stats');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     panel.innerHTML = renderPlatforms(data.platforms);
