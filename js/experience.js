@@ -55,29 +55,36 @@ export function renderFeatured(platform) {
   }).join('');
 }
 
-function initPreviews(root) {
+export function initPreviews(root) {
   const videos = [...root.querySelectorAll('video')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = null;
+  const canAutoPlay = () => !document.hidden && !reduced.matches && !navigator.connection?.saveData;
   videos.forEach(video => {
     const media = video.closest('.work-media'), button = media.querySelector('button'), status = media.querySelector('.preview-status');
     const card=media.closest('.work-card');
-    let token=0,hoverStarted=-Infinity;
+    let token=0,hoverStarted=-Infinity,manuallyPaused=false;
+    video.loop = true;
+    video.muted = true;
     const playLabel=button.getAttribute('aria-label');
-    const stop = (complete=false) => {
+    const stop = () => {
       token++; video.pause(); media.classList.remove('is-playing');
+      if(active===video)active=null;
       button.textContent = '▶';
       button.setAttribute('aria-label',playLabel);
       button.setAttribute('aria-pressed','false');
-      status.textContent = complete ? '预览结束，点击下方观看完整视频 ↗' : '';
+      status.textContent = '';
     };
     async function play() {
+      if(document.hidden || active===video)return;
       videos.filter(other=>other!==video).forEach(other=>other.dispatchEvent(new Event('stoppreview')));
+      active=video;
       if(!video.src) { video.src=video.dataset.previewSrc; video.load(); }
       const attempt=++token;
       video.currentTime=0;
       try {
         await video.play();
-        if(attempt!==token) { video.pause(); return; }
+        if(attempt!==token)return;
         media.classList.add('is-playing'); button.textContent='Ⅱ';
         button.setAttribute('aria-label',playLabel.replace('播放','暂停'));
         button.setAttribute('aria-pressed','true'); status.textContent='';
@@ -86,18 +93,21 @@ function initPreviews(root) {
     button.setAttribute('aria-pressed','false');
     button.addEventListener('click',()=>{
       const action=previewClickAction(video.paused,performance.now()-hoverStarted);
-      if(action==='play')play();else if(action==='pause')stop();
+      if(action==='play'){manuallyPaused=false;play();}
+      else if(action==='pause'){manuallyPaused=true;stop();}
     });
     card.addEventListener('pointerenter',event=>{
-      if(event.pointerType==='mouse'&&!reduced.matches&&!navigator.connection?.saveData){hoverStarted=performance.now();play();}
+      if(event.pointerType==='mouse'&&canAutoPlay()&&!manuallyPaused){hoverStarted=performance.now();play();}
     });
-    card.addEventListener('pointerleave',()=>stop());
+    // Keep the selected clip moving while its card remains in view, even between hover targets.
     video.addEventListener('stoppreview',()=>stop());
-    video.addEventListener('ended',()=>stop(true));
-    video.addEventListener('timeupdate',()=>{if(video.currentTime>=4.95)stop(true);});
     video.addEventListener('error',()=>{stop();status.textContent='预览暂不可用，可直接打开原视频';});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-    new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe(media);
+    if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{
+      const visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=0.35;
+      if(!visible){manuallyPaused=false;stop();}
+      else if(!active&&!manuallyPaused&&canAutoPlay())play();
+    },{threshold:[0,0.35]}).observe(media);
   });
 }
 
