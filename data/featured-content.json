@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "updatedAt": "2026-11-29",
-  "selectionRule": "用户指定作品，平台内按已读取阅读/播放量降序，缺数据的作品排最后。去除重复视频号链接及与小红书相同的10w小生意作品。抖音播放量为2026-11-29作品管理页所显示的值，万单位仅作近似排序。同值条目沿用原展示顺序。小红书观看和互动取自2026-11-29单篇笔记数据，全部笔记数取自同日笔记管理页。视频号播放、互动和视频总数取自2026-11-29视频管理列表。公众号阅读为2026-10-21快照。抖音互动与作品总数取自2026-11-29公开页面。null表示未提供，不是0。",
+  "selectionRule": "用户指定作品，平台内按已读取的播放量、观看量或阅读人数降序，缺数据的作品排最后。去除重复视频号链接及与小红书相同的10w小生意作品。抖音播放量取自2026-11-29作品管理页，互动与作品总数取自同日公开页面。万单位仅作近似排序，同值条目沿用原展示顺序。小红书观看和互动取自同日单篇笔记数据，全部笔记数取自同日笔记管理页。视频号播放、互动和总数取自同日视频管理列表。公众号阅读人数、互动和发表记录总数取自同日发表记录页。null表示未提供，不是0。",
   "platforms": [
     {
       "id": "douyin",
@@ -272,25 +272,25 @@
       "label": "公众号",
       "metric": "阅读人数",
       "totalWorks": null,
-      "totalLabel": "发表记录 159 次",
+      "totalLabel": "发表记录 165 次",
       "profileUrl": null,
       "status": "snapshot",
-      "observedAt": "2026-10-21",
-      "totalObservedAt": "2026-10-21",
-      "note": "指定精选 · 数据截至 2026-10-21，非实时更新。按阅读人数排序；收藏数据未提供。",
+      "observedAt": "2026-11-29",
+      "totalObservedAt": "2026-11-29",
+      "note": "累计阅读、点赞、分享人数和发表记录总数于 2026-11-29 从微信公众平台发表记录页核对。收藏数据未提供。",
       "items": [
         {
           "id": "dfkXl3v-BAaskD0tqYdKFw",
           "title": "用WorkBuddy协助自己办公一个月，分享点实用经验",
-          "metricValue": 20020,
-          "metricDisplay": "20,020",
+          "metricValue": 20165,
+          "metricDisplay": "20,165",
           "cover": "assets/works/wx-month-20261021.jpg",
           "coverSource": "平台作品原始封面，2026-10-21读取",
           "url": "https://mp.weixin.qq.com/s/dfkXl3v-BAaskD0tqYdKFw",
           "stats": [
             {
               "label": "点赞人数",
-              "value": 107
+              "value": 110
             },
             {
               "label": "收藏",
@@ -298,22 +298,22 @@
             },
             {
               "label": "分享人数",
-              "value": 1556
+              "value": 1570
             }
           ]
         },
         {
           "id": "HKykwVcVaWjP6t_3wPPgzQ",
           "title": "我用 WorkBuddy 搭了个个人知识库，终于不用反复给 AI 喂资料了（实操分享）",
-          "metricValue": 5198,
-          "metricDisplay": "5,198",
+          "metricValue": 5445,
+          "metricDisplay": "5,445",
           "cover": "assets/works/wx-knowledge-20261021.jpg",
           "coverSource": "平台作品原始封面，2026-10-21读取",
           "url": "https://mp.weixin.qq.com/s/HKykwVcVaWjP6t_3wPPgzQ",
           "stats": [
             {
               "label": "点赞人数",
-              "value": 27
+              "value": 28
             },
             {
               "label": "收藏",
@@ -321,15 +321,15 @@
             },
             {
               "label": "分享人数",
-              "value": 468
+              "value": 476
             }
           ]
         },
         {
           "id": "NrC106J-im_QDbgaN-IuSA",
           "title": "【实战分享】用好 WorkBuddy 第一步：先搭一个项目管理平台",
-          "metricValue": 3319,
-          "metricDisplay": "3,319",
+          "metricValue": 3523,
+          "metricDisplay": "3,523",
           "cover": "assets/works/wx-project-20261021.jpg",
           "coverSource": "平台作品原始封面，2026-10-21读取",
           "url": "https://mp.weixin.qq.com/s/NrC106J-im_QDbgaN-IuSA",
@@ -344,15 +344,15 @@
             },
             {
               "label": "分享人数",
-              "value": 357
+              "value": 376
             }
           ]
         },
         {
           "id": "Pn0qaZBtsN5XaHzQvCgnzQ",
           "title": "产品经理先搞懂这 7 个概念，再去和老板、研发聊 AI 项目",
-          "metricValue": 2878,
-          "metricDisplay": "2,878",
+          "metricValue": 2881,
+          "metricDisplay": "2,881",
           "cover": "assets/works/wx-concepts-20261021.jpg",
           "coverSource": "平台作品原始封面，2026-10-21读取",
           "url": "https://mp.weixin.qq.com/s/Pn0qaZBtsN5XaHzQvCgnzQ",
@@ -374,8 +374,8 @@
         {
           "id": "Uim0ljUSAIALuitgYq79_g",
           "title": "刚入职，先用 AI 搭一个自己的工作系统",
-          "metricValue": 2053,
-          "metricDisplay": "2,053",
+          "metricValue": 2062,
+          "metricDisplay": "2,062",
           "cover": "assets/works/wx-onboard-20261021.jpg",
           "coverSource": "平台作品原始封面，2026-10-21读取",
           "url": "https://mp.weixin.qq.com/s/Uim0ljUSAIALuitgYq79_g",
@@ -390,7 +390,7 @@
             },
             {
               "label": "分享人数",
-              "value": 115
+              "value": 116
             }
           ]
         }
