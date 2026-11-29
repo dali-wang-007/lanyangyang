@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "updatedAt": "2026-11-29",
-  "selectionRule": "用户指定作品，平台内按已读取阅读/播放量降序，缺数据的作品排最后。去除重复视频号链接及与小红书相同的10w小生意作品。抖音播放量为2026-11-29作品管理页所显示的值，万单位仅作近似排序。同值条目沿用原展示顺序。小红书观看和互动取自2026-11-29单篇笔记数据，全部笔记数取自同日笔记管理页。视频号播放为2026-10-24快照，公众号阅读为2026-10-21快照。抖音互动与作品总数取自2026-11-29公开页面。null表示未提供，不是0。",
+  "selectionRule": "用户指定作品，平台内按已读取阅读/播放量降序，缺数据的作品排最后。去除重复视频号链接及与小红书相同的10w小生意作品。抖音播放量为2026-11-29作品管理页所显示的值，万单位仅作近似排序。同值条目沿用原展示顺序。小红书观看和互动取自2026-11-29单篇笔记数据，全部笔记数取自同日笔记管理页。视频号播放、互动和视频总数取自2026-11-29视频管理列表。公众号阅读为2026-10-21快照。抖音互动与作品总数取自2026-11-29公开页面。null表示未提供，不是0。",
   "platforms": [
     {
       "id": "douyin",
@@ -187,13 +187,13 @@
       "id": "channels",
       "label": "视频号",
       "metric": "播放",
-      "totalWorks": 36,
+      "totalWorks": 38,
       "totalLabel": null,
       "profileUrl": null,
       "status": "snapshot",
-      "observedAt": "2026-10-24",
-      "totalObservedAt": "2026-10-24",
-      "note": "指定精选 · 数据截至 2026-10-24，非实时更新。已去除跨平台重复作品；收藏数据未提供。",
+      "observedAt": "2026-11-29",
+      "totalObservedAt": "2026-11-29",
+      "note": "播放、互动和视频总数于 2026-11-29 从视频号助手视频管理列表核对。播放量保留平台显示精度，收藏数据未提供。",
       "items": [
         {
           "id": "ASgdDopsY",
@@ -214,7 +214,7 @@
             },
             {
               "label": "分享",
-              "value": 768
+              "value": 772
             },
             {
               "label": "收藏",
@@ -225,8 +225,8 @@
         {
           "id": "AclwNgUVv",
           "title": "WorkBuddy 这 8 个 Skill，你一定要用起来",
-          "metricValue": 3279,
-          "metricDisplay": "3,279",
+          "metricValue": 3295,
+          "metricDisplay": "3,295",
           "cover": "assets/works/channels-skills-20261021.jpg",
           "coverSource": "平台作品原始封面，2026-10-21读取",
           "url": "https://weixin.qq.com/sph/AclwNgUVv",
@@ -241,7 +241,7 @@
             },
             {
               "label": "分享",
-              "value": 149
+              "value": 150
             },
             {
               "label": "收藏",
@@ -253,15 +253,15 @@
           "id": "A6usi2UDs",
           "title": "学会3步生成自己的 Skill",
           "titleSource": "用户于2026-10-24指定",
-          "metricValue": 1287,
-          "metricDisplay": "1,287",
+          "metricValue": 1290,
+          "metricDisplay": "1,290",
           "cover": "assets/works/channels-skill-user-20261024.jpeg",
           "coverSource": "用户于2026-10-24提供的作品封面",
           "url": "https://weixin.qq.com/sph/A6usi2UDs",
           "stats": [
             { "label": "喜欢", "value": 1 },
             { "label": "推荐", "value": 8 },
-            { "label": "分享", "value": 24 },
+            { "label": "分享", "value": 25 },
             { "label": "收藏", "value": null }
           ]
         }
