@@ -65,6 +65,16 @@
 .work-card .work-open,#works-wechat .work-card .work-open{display:inline-flex;align-items:center;justify-content:flex-start;align-self:flex-start;gap:12px;width:max-content;max-width:100%;border:1px solid #d9e4ff;border-radius:99px;padding:10px 15px;margin-top:auto;background:#edf3ff;color:#214fc7;font-size:14px;font-weight:650;min-height:46px;transition:transform .25s,background .25s,box-shadow .25s}
 .work-card .work-open>span{width:24px;height:24px;border-radius:50%;background:#2863ed;color:white;font-size:18px;flex-shrink:0;transition:transform .25s}
 .work-card .work-open--pending{border:0;background:none;color:#65717a;font-weight:400}
+.work-stats-date,.platform-total-date{font-size:11px;color:#65717a}
+.work-stats-date{margin:-6px 0 0}
+.work-player{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px;border:1px solid #d9e4ff;border-radius:18px;background:#fff;color:#17242d}
+.work-player::backdrop{background:#17242dbb}
+.work-player__heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.work-player__heading h2{font-size:clamp(16px,3vw,22px);line-height:1.35;margin:0}
+.work-player__heading .filter-close{position:static;min-width:44px;min-height:44px}
+.work-player__frame{width:100%;aspect-ratio:16/9;max-height:68dvh;margin:0 auto 12px;overflow:hidden;border-radius:10px;background:#101216}
+.work-player__frame[data-orientation="portrait"]{width:min(100%,38dvh);aspect-ratio:9/16}
+.work-player__frame iframe{display:block;width:100%;height:100%;border:0}
 .work-media .preview-control{position:absolute;bottom:12px;left:12px;top:auto;transform:none;border-radius:50%;font-size:17px;padding:0;width:44px;height:44px;min-height:44px;display:grid;place-items:center;z-index:3}
 .preview-unavailable{position:absolute;bottom:12px;left:12px;background:#ffffffed;border:1px solid #e5e8ef;border-radius:99px;padding:8px 12px;font-size:11px;color:#64717c;pointer-events:none}
 .preview-status:empty{display:none}.preview-status{bottom:58px!important;max-width:calc(100% - 24px);border-radius:8px}

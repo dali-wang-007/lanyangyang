@@ -187,7 +187,7 @@ body{font-size:16px;background-color:#fefdf9;background-image:linear-gradient(rg
 @media(max-width:360px){.shell{width:calc(100% - 34px)}.hero h1{font-size:38px}.hero-actions{gap:7px}.hero-actions .button{font-size:12px;padding-inline:11px}.hero-visit small{display:none}.hero-facts>span{max-width:126px}.site-nav a{font-size:13px}.work-card h3{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.mascot-head{transform:none!important;will-change:auto}.mascot-body{animation:none!important}.work-card:hover,.button:hover,.social-link:hover{transform:none}.reveal-ready{opacity:1;translate:0 0}}
 </style>
-<script type="module" src="js/experience.js?v=20261129-preview-loop"></script>
+<script type="module" src="js/experience.js?v=20261129-douyin"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/products.js?v=20261026-name-fix"></script>
 <style data-source="styles/studio.css">/* Studio edition: tactile surfaces, controlled motion, authentic content. */
@@ -608,6 +608,16 @@ body{color:var(--ink);background-color:#fff;background-image:linear-gradient(#e9
 .work-card .work-open,#works-wechat .work-card .work-open{display:inline-flex;align-items:center;justify-content:flex-start;align-self:flex-start;gap:12px;width:max-content;max-width:100%;border:1px solid #d9e4ff;border-radius:99px;padding:10px 15px;margin-top:auto;background:#edf3ff;color:#214fc7;font-size:14px;font-weight:650;min-height:46px;transition:transform .25s,background .25s,box-shadow .25s}
 .work-card .work-open>span{width:24px;height:24px;border-radius:50%;background:#2863ed;color:white;font-size:18px;flex-shrink:0;transition:transform .25s}
 .work-card .work-open--pending{border:0;background:none;color:#65717a;font-weight:400}
+.work-stats-date,.platform-total-date{font-size:11px;color:#65717a}
+.work-stats-date{margin:-6px 0 0}
+.work-player{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px;border:1px solid #d9e4ff;border-radius:18px;background:#fff;color:#17242d}
+.work-player::backdrop{background:#17242dbb}
+.work-player__heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.work-player__heading h2{font-size:clamp(16px,3vw,22px);line-height:1.35;margin:0}
+.work-player__heading .filter-close{position:static;min-width:44px;min-height:44px}
+.work-player__frame{width:100%;aspect-ratio:16/9;max-height:68dvh;margin:0 auto 12px;overflow:hidden;border-radius:10px;background:#101216}
+.work-player__frame[data-orientation="portrait"]{width:min(100%,38dvh);aspect-ratio:9/16}
+.work-player__frame iframe{display:block;width:100%;height:100%;border:0}
 .work-media .preview-control{position:absolute;bottom:12px;left:12px;top:auto;transform:none;border-radius:50%;font-size:17px;padding:0;width:44px;height:44px;min-height:44px;display:grid;place-items:center;z-index:3}
 .preview-unavailable{position:absolute;bottom:12px;left:12px;background:#ffffffed;border:1px solid #e5e8ef;border-radius:99px;padding:8px 12px;font-size:11px;color:#64717c;pointer-events:none}
 .preview-status:empty{display:none}.preview-status{bottom:58px!important;max-width:calc(100% - 24px);border-radius:8px}
@@ -946,7 +956,7 @@ if (overlay && document.documentElement.classList.contains('entry-active')) {
 <section class="section content-section" id="content" aria-labelledby="content-title"><div class="shell">
 <div class="section-heading"><div><span class="section-index">01 / 我的作品</span><h2 id="content-title" class="kinetic-heading" aria-label="思考ing，实践ing。"><span class="thinking-word">思考<span class="ing-tag">ing</span></span><span class="heading-comma">，</span><span class="doing-word">实践<span class="ing-tag">ing</span></span>。</h2></div><p>AI 实操 · 职场方法 · 个人成长</p></div>
 <nav class="platform-jump" aria-label="作品平台快捷定位"><a href="#works-xiaohongshu">小红书 ↓</a><a href="#works-douyin">抖音 ↓</a><a href="#works-channels">视频号 ↓</a><a href="#works-wechat">公众号 ↓</a></nav>
-<p class="works-snapshot-note">视频数据截至2026-10-24，公众号数据截至2026-10-21。实时数据欢迎串门。</p><div id="platform-works" aria-live="polite"><p>正在整理作品…</p></div>
+<p class="works-snapshot-note">视频播放及观看数据截至 2026-10-24，公众号阅读数据截至 2026-10-21。已更新的互动数据和作品总数单独标注日期。</p><div id="platform-works" aria-live="polite"><p>正在整理作品…</p></div>
 <div class="open-tools" id="skills"><div class="open-tools-heading"><h3>顺手分享的小工具</h3><span>免费开源 · 在 GitHub 获取</span></div><div class="open-tools-grid">
 <a href="https://github.com/dali-wang-007/project-clean-room-skill" target="_blank" rel="noopener noreferrer"><div class="tool-scene" aria-hidden="true"><div class="tool-node"><i>≋</i><small>整理上下文</small></div><span class="tool-flow">→</span><div class="tool-node"><i>✦</i><small>新窗口接着做</small></div></div><span class="tool-heading">AI 对话接续 Skill <b aria-hidden="true">↗</b></span><small>换个窗口，项目也接得住。</small></a>
 <a href="https://github.com/dali-wang-007/project-agent-team-skills" target="_blank" rel="noopener noreferrer"><div class="tool-scene tool-scene--team" aria-hidden="true"><div class="tool-node"><i>◌</i><small>组队</small></div><span class="tool-flow">→</span><div class="tool-node"><i>⑂</i><small>分工</small></div><span class="tool-flow">→</span><div class="tool-node"><i>✓</i><small>交接</small></div></div><span class="tool-heading">AI 团队协作 Skills <b aria-hidden="true">↗</b></span><small>组建团队、分好工、接好班。</small></a></div></div>
@@ -1015,6 +1025,11 @@ if (overlay && document.documentElement.classList.contains('entry-active')) {
 </div></section>
 </main>
 <dialog id="wechat-dialog" class="wechat-dialog" aria-labelledby="wechat-dialog-title"><button class="filter-close" type="button" data-wechat-close aria-label="关闭">×</button><p class="eyebrow">在微信，也能找到我</p><h2 id="wechat-dialog-title">PM大力王</h2><p id="wechat-instructions">打开微信，在搜一搜中查找“PM大力王”。</p><button class="button button--primary" type="button" data-copy-account>复制账号名称</button><a class="text-link" href="weixin://">打开微信 ↗</a><p class="wechat-small">如果没有唤起微信，请手动打开后搜索。</p></dialog>
+<dialog id="douyin-player" class="work-player" aria-labelledby="douyin-player-title">
+  <div class="work-player__heading"><h2 id="douyin-player-title"></h2><form method="dialog"><button class="filter-close" type="submit" aria-label="关闭播放器" autofocus>×</button></form></div>
+  <div class="work-player__frame" data-douyin-frame></div>
+  <a class="text-link" data-douyin-original target="_blank" rel="noopener noreferrer">去抖音观看 ↗</a>
+</dialog>
 <p class="social-feedback" id="social-feedback" role="status" aria-live="polite" hidden></p>
 <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="#top">PM大力王<span>.</span></a><p>认真生活，顺手创造。</p><a href="#top" class="back-top" aria-label="回到顶部">↑</a></div><div class="shell footer-bottom"><span>AI · 职场 · 成长</span><span>内容与产品，持续更新中</span></div></footer>
 </body></html>

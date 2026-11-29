@@ -49,10 +49,39 @@ export function renderFeatured(platform) {
       : `<div class="cover-pending"><span aria-hidden="true">↗</span><strong>${metadataPending?'新分享':String(index+1).padStart(2,'0')}</strong><small>${metadataPending?'标题与封面待补充':'作品封面待补充'}</small></div>`;
     const preview = platform.id==='xiaohongshu' && item.preview && !pending ? `<video muted playsinline preload="none" data-preview-src="${escapeHtml(item.preview)}" aria-hidden="true"></video><button type="button" class="preview-control" aria-label="播放预览：${escapeHtml(item.title)}">▶</button><span class="preview-status" aria-live="polite"></span>` : '';
     const stats = item.stats?.length ? `<dl class="work-stats">${item.stats.map(stat=>`<div><dt>${escapeHtml(stat.label)}</dt>${stat.value===null?'<dd title="后台未提供该指标" aria-label="未提供">—</dd>':`<dd>${escapeHtml(String(stat.value))}</dd>`}</div>`).join('')}</dl>` : '';
+    const statsDate = stats && item.statsObservedAt && item.statsObservedAt !== platform.observedAt
+      ? `<p class="work-stats-date">互动数据截至 ${escapeHtml(item.statsObservedAt)}</p>` : '';
     const title=escapeHtml(item.title || (platform.label+'精选作品 · 整理中'));
     const action=platform.id==='wechat'?'阅读完整文章':platform.id==='xiaohongshu'?'观看完整视频':'观看视频';
-    return `<article class="work-card${pending ? ' work-placeholder' : ''}"><div class="work-media">${media}${preview}</div><div class="work-body"><div class="work-meta"><span>${pending||metadataPending ? '数据待补充' : escapeHtml(item.metricDisplay)+' '+escapeHtml(platform.metric)}</span></div><h3 title="${title}">${title}</h3>${stats}${pending ? '<span class="work-open work-open--pending">链接与数据待补充</span>' : `<a class="work-open" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${action} <span aria-hidden="true">↗</span></a>`}</div></article>`;
+    const douyinPlayer = platform.id === 'douyin' && ['landscape', 'portrait'].includes(item.playerOrientation)
+      && /^\d+$/.test(item.id) && item.url === `https://www.douyin.com/video/${item.id}`;
+    const playerAttrs = douyinPlayer ? ` aria-haspopup="dialog" data-douyin-video="${item.id}" data-player-orientation="${item.playerOrientation}"` : '';
+    return `<article class="work-card${pending ? ' work-placeholder' : ''}"><div class="work-media">${media}${preview}</div><div class="work-body"><div class="work-meta"><span>${pending||metadataPending ? '数据待补充' : escapeHtml(item.metricDisplay)+' '+escapeHtml(platform.metric)}</span></div><h3 title="${title}">${title}</h3>${stats}${statsDate}${pending ? '<span class="work-open work-open--pending">链接与数据待补充</span>' : `<a class="work-open" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"${playerAttrs}>${action} <span aria-hidden="true">${douyinPlayer?'▶':'↗'}</span></a>`}</div></article>`;
   }).join('');
+}
+
+function initDouyinPlayer(panel) {
+  const dialog = document.querySelector('#douyin-player');
+  if (typeof dialog?.showModal !== 'function') return;
+  const title = dialog.querySelector('#douyin-player-title');
+  const original = dialog.querySelector('[data-douyin-original]');
+  const container = dialog.querySelector('[data-douyin-frame]');
+  panel.addEventListener('click', event => {
+    const link = event.target.closest('a[data-douyin-video]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    title.textContent = link.closest('.work-card').querySelector('h3').textContent;
+    original.href = link.href;
+    container.dataset.orientation = link.dataset.playerOrientation;
+    const player = document.createElement('iframe');
+    player.title = `抖音播放器：${title.textContent}`;
+    player.src = `https://open.douyin.com/player/video?vid=${link.dataset.douyinVideo}&autoplay=0`;
+    player.allowFullscreen = true;
+    container.replaceChildren(player);
+    dialog.showModal();
+  });
+  dialog.addEventListener('close', () => container.replaceChildren());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 }
 
 export function initPreviews(root) {
@@ -120,7 +149,9 @@ export function renderPlatform(platform) {
     : `<button class="${classes}" aria-label="在微信查看${label}更多作品" type="button" data-wechat-kind="${label}">${inside}</button>`;
   const total = platform.totalLabel ? escapeHtml(platform.totalLabel) : platform.totalWorks == null ? '作品持续更新中' : `已发布 <strong>${platform.totalWorks}</strong> 篇`;
   const extras=(platform.additionalLinks||[]).map(link=>`<a class="supplemental-work" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)} <span aria-hidden="true">↗</span></a>`).join('');
-  return `<section class="platform-section" id="works-${escapeHtml(platform.id)}" aria-labelledby="title-${escapeHtml(platform.id)}"><div class="platform-heading"><div class="platform-identity"><h3 id="title-${escapeHtml(platform.id)}">${label}</h3><p class="platform-total">${total}</p></div><div class="platform-actions">${more}</div></div><div class="work-grid">${renderFeatured(platform)}</div>${extras}</section>`;
+  const totalDate = platform.totalObservedAt && platform.totalObservedAt !== platform.observedAt
+    ? ` <small class="platform-total-date">截至 ${escapeHtml(platform.totalObservedAt)}</small>` : '';
+  return `<section class="platform-section" id="works-${escapeHtml(platform.id)}" aria-labelledby="title-${escapeHtml(platform.id)}"><div class="platform-heading"><div class="platform-identity"><h3 id="title-${escapeHtml(platform.id)}">${label}</h3><p class="platform-total">${total}${totalDate}</p></div><div class="platform-actions">${more}</div></div><div class="work-grid">${renderFeatured(platform)}</div>${extras}</section>`;
 }
 
 export function renderPlatforms(platforms) {
@@ -132,11 +163,12 @@ async function initFeatured() {
   const panel = document.querySelector('#platform-works');
   if (!panel) return;
   try {
-    const response = await fetch('data/featured-content.json?v=20261024-two-second');
+    const response = await fetch('data/featured-content.json?v=20261129-douyin');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     panel.innerHTML = renderPlatforms(data.platforms);
     panel.addEventListener('dblclick',openFullWork);
+    initDouyinPlayer(panel);
     initPreviews(panel);
     initCarousels(panel);
   } catch (error) {
